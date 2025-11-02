@@ -1,8 +1,4 @@
-![react-native-contacts](https://github.com/rt2zz/react-native-contacts/raw/master/example/logo.png)
-
-To contribute read [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Ask questions on [stackoverflow](https://stackoverflow.com/questions/tagged/react-native-contacts) not the issue tracker.
+![react-native-contacts]
 
 ## Usage
 `getAll` is a database intensive process, and can take a long time to complete depending on the size of the contacts list. Because of this, it is recommended you access the `getAll` method before it is needed, and cache the results for future use.
@@ -92,7 +88,6 @@ Using the same instructions as https://facebook.github.io/react-native/docs/link
 1. drag `./node_modules/react-native-contacts/ios/RCTContacts.xcodeproj` to `Libraries` in your project view.
 1. In the XCode project navigator, select your project,
 select the `Build Phases` tab drag `Libraries > RCTContacts.xcodeproj > Products > libRCTContacts.a` into the `Link Binary With Libraries` section. Video to clarify 
-  [Adding Camera Roll to an ios project in React Native](https://www.youtube.com/watch?v=e3ReNbQu79c).
 
 Run the app via the Run button in xcode or `react-native run-ios` in the terminal.
 
@@ -154,25 +149,13 @@ Add `READ_PROFILE` and/or `WRITE_PROFILE` permissions to `AndroidManifest.xml`
 ...
 ```
 
-#### ProGuard
-
-If you use Proguard, the snippet below on proguard-rules.pro 
-Without it, your apk release version could failed
-
-```
--keep class com.rt2zz.reactnativecontacts.** {*;}
--keepclassmembers class com.rt2zz.reactnativecontacts.** {*;}
-```
-
 ### All RN versions
 
 #### ios
 Add kit specific "permission" keys to your Xcode `Info.plist` file, in order to make `requestPermission` work. Otherwise your app crashes when requesting the specific permission. Open `Info.plist`. Add key `Privacy - Contacts Usage Description` with your kit specific permission. The value for the key is optional in development. If you submit to the App Store the value must explain why you need this permission.
 
-<img width="338" alt="screen shot 2016-09-21 at 13 13 21" src="https://cloud.githubusercontent.com/assets/5707542/18704973/3cde3b44-7ffd-11e6-918b-63888e33f983.png">
-
 ##### Accessing note filed on iOS 13 (optional)
-If you'd like to read/write the contact's notes, call the `iosEnableNotesUsage(true)` method before accessing the contact infos. Also, a `com.apple.developer.contacts.notes` entitlement must be added to the project. Before submitting your app to the AppStore, the permission for using the entitlement has to be granted as well. You can find a more detailed explanation [here](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_developer_contacts_notes?language=objc).
+If you'd like to read/write the contact's notes, call the `iosEnableNotesUsage(true)` method before accessing the contact infos. Also, a `com.apple.developer.contacts.notes` entitlement must be added to the project. Before submitting your app to the AppStore, the permission for using the entitlement has to be granted as well. You can find a more detailed explanation
 
 ## API
  * `getAll`: Promise<Contact[]> - returns *all* contacts as an array of objects
@@ -328,12 +311,6 @@ Add one or more phone numbers to an existing contact.
 On Android the edited page will be opened. 
 On iOS the already edited contact will be opened with the possibility of further modification.
 
-### Bugs
-There are issues with updating contacts on Android:
-1. custom labels get overwritten to "Other",
-1. postal address update code doesn't exist. (it exists for addContact)
-See https://github.com/rt2zz/react-native-contacts/issues/332#issuecomment-455675041 for current discussions.
-
 ## Delete Contacts
 You can delete a record using only it's recordID
 ```js
@@ -384,30 +361,3 @@ Contacts.checkPermission().then(permission => {
 These methods are only useful on iOS. For Android you'll have to use https://facebook.github.io/react-native/docs/permissionsandroid.html
 
 These methods do **not** re-request permission if permission has already been granted or denied. This is a limitation in iOS, the best you can do is prompt the user with instructions for how to enable contacts from the phone settings page `Settings > [app name] > contacts`.
-
-## Example
-You can find an example app/showcase [here](https://github.com/rt2zz/react-native-contacts/tree/master/example)
-
-![react-native-contacts example](https://github.com/rt2zz/react-native-contacts/raw/master/example/react-native-contacts.gif)
-
-
-<h2 align="center">Maintainers</h2>
-<p>If your business needs premium react native support please reach out to the maintainer.</p>
-<a href="https://harrymoreno.com/hire-me">harrymoreno.com</a>
-<table>
-  <tbody>
-    <tr>
-      <td align="center">
-        <a href="https://harrymoreno.com/hire-me">
-          <img width="150" height="150" src="https://github.com/morenoh149.png?size=150">
-          </br>
-          Harry Moreno
-        </a>
-      </td>
-    </tr>
-  <tbody>
-</table>
-
-## LICENSE
-
-[MIT License](LICENSE)
